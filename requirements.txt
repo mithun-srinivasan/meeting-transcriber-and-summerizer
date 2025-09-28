@@ -1,5 +1,5 @@
 # absolute requirements, no matter what path you take
-numpy==1.26.0 # needed right now to avoid conflicts
+#numpy==1.26.0 # needed right now to avoid conflicts
 python-dotenv
 pyyaml
 

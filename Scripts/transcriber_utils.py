@@ -65,8 +65,14 @@ def transcribe_with_whisper(audio_file_path, output_folder, config):
             logger.info(f"Segment {i+1} transcription: {result['text']}")  # Changed to info
 
         # Save transcript as markdown
+        transcript_text = " ".join(full_transcript)
         with open(output_path, "w", encoding="utf-8") as f:
-            f.write(" ".join(full_transcript))
+            f.write(transcript_text)
+
+        # Also append to output/all_transcripts.txt
+        all_txt_path = os.path.join(os.path.dirname(os.path.dirname(output_path)), 'output', 'all_transcripts.txt')
+        with open(all_txt_path, "a", encoding="utf-8") as f:
+            f.write(f"\n# Transcript for {os.path.basename(audio_file_path)}\n\n{transcript_text}\n")
 
         logger.info(f"Transcript saved: {output_path}")
         return output_path
@@ -79,7 +85,7 @@ def transcribe_with_faster_whisper(audio_file_path, output_folder, config):
     Transcribe audio using Faster Whisper model.
     """
     file_name = os.path.splitext(os.path.basename(audio_file_path))[0]
-    output_path = os.path.join(output_folder, f"{file_name}_transcript.md")
+    output_path = os.path.join(output_folder, f"{file_name}_transcript.txt")
 
     try:
         model_size = config.get('model', 'base-v3')
@@ -105,6 +111,11 @@ def transcribe_with_faster_whisper(audio_file_path, output_folder, config):
         # Save transcript as markdown
         with open(output_path, "w", encoding="utf-8") as f:
             f.write(transcript_text)
+
+        # Also append to output/all_transcripts.txt
+        all_txt_path = os.path.join(os.path.dirname(os.path.dirname(output_path)), 'output', 'all_transcripts.txt')
+        with open(all_txt_path, "a", encoding="utf-8") as f:
+            f.write(f"\n# Transcript for {os.path.basename(audio_file_path)}\n\n{transcript_text}\n")
 
         logger.info(f"Transcript saved: {output_path}")
         return output_path

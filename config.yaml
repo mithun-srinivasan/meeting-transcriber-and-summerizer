@@ -1,5 +1,5 @@
 # Input folder, the one where your video and audio files are placed that you wish to be transcribed and summarized
-meeting_recordings_folder: "meeting_recording_queue/Easy_Voice_Recorder"
+meeting_recordings_folder: "meeting_recording_queue/meeting"
 
 # Output folder configuration, where you want the final output and original files to be saved
 # Base folder is he primary directory where summaries will be saved and copies of the original files will be placed
@@ -14,7 +14,7 @@ logging:
 
 # You can use 'Anthropic' 'OpenAI' 'Groq' 'gemini' or 'Replicate', any model there will do. You can also use OpenAIs API endpoint for local models by setting client_type to local_openai
 llm:
-  model: "gemini-exp-1206"
+  model: "gemini-flash-latest"
   client_type: gemini
   max_tokens: 8192
   temperature: 0.2

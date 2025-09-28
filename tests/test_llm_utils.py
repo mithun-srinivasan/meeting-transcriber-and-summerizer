@@ -73,7 +73,7 @@ class TestLLMUtils(unittest.TestCase):
         mock_response = mock_session.send_message.return_value
         mock_response.candidates = [{"content": {"parts": [{"text": "Test Gemini response"}]}}]
 
-        response = call_llm_api(model="gemini-pro", content="Test content", systemPrompt="Test system prompt", client_type="gemini")
+        response = call_llm_api(model="gemini-flash-latest", content="Test content", systemPrompt="Test system prompt", client_type="gemini")
         self.assertEqual(response, "Test Gemini response")
         mock_session.send_message.assert_called_once()
 

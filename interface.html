@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lecture Transcriber & Summarizer</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; max-width: 800px; margin: auto; }
+    textarea { width: 100%; height: 150px; margin-top: 10px; padding: 10px; }
+    button { margin: 10px 5px; padding: 10px 15px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>🎙️ Lecture Transcriber & Summarizer</h2>
+
+  <!-- Upload Audio -->
+  <input type="file" id="audioInput" accept="audio/*">
+  <button onclick="uploadAudio()">Generate Transcript</button>
+
+  <!-- Transcript -->
+  <h3>Transcript</h3>
+  <textarea id="transcriptBox" placeholder="Transcript will appear here..."></textarea>
+  <button onclick="summarize()">Generate Summary</button>
+
+  <!-- Summary -->
+  <h3>Summary</h3>
+  <textarea id="summaryBox" placeholder="Summary will appear here..."></textarea>
+
+  <script>
+    async function uploadAudio() {
+      const file = document.getElementById('audioInput').files[0];
+      if (!file) { alert("Please upload audio first."); return; }
+
+      let formData = new FormData();
+      formData.append("file", file);
+
+      // 🔗 Replace with your Transcriber API
+      let res = await fetch("http://localhost:5000/transcribe", {
+        method: "POST",
+        body: formData
+      });
+      let data = await res.json();
+      document.getElementById("transcriptBox").value = data.transcript;
+    }
+
+    async function summarize() {
+      const transcript = document.getElementById("transcriptBox").value;
+      if (!transcript) { alert("Transcript is empty."); return; }
+
+      // 🔗 Replace with your Summarizer API
+      let res = await fetch("http://localhost:5000/summarize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: transcript })
+      });
+      let data = await res.json();
+      document.getElementById("summaryBox").value = data.summary;
+    }
+  </script>
+</body>
+</html>
+
